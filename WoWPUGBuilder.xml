@@ -1,0 +1,340 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.blizzard.com/wow/ui/
+  http://wowprogramming.com/FrameXML/UI.xsd">
+	<Frame name="WoWPUGBuilderFrame" toplevel="true" parent="UIParent" enableMouse="true" movable="true" frameStrata="LOW">
+    	<Size>
+      		<AbsDimension x="240" y="600" />
+    	</Size>
+    	<Anchors>
+      		<Anchor point="TOPLEFT" relativeTo="UIParent">
+        		<Offset>
+          			<AbsDimension x="0" y="0" />
+        		</Offset>
+      		</Anchor>
+    	</Anchors>
+    	<TitleRegion setAllPoints="true" />
+    	<Backdrop bgFile="Interface\DialogFrame\UI-DialogBox-Background" edgeFile="Interface\DialogFrame\UI-DialogBox-Border" tile="true">
+      		<BackgroundInsets>
+        		<AbsInset left="11" right="12" top="12" bottom="11" />
+      		</BackgroundInsets>
+      		<TileSize>
+        		<AbsValue val="32" />
+      		</TileSize>
+      		<EdgeSize>
+        		<AbsValue val="32" />
+      		</EdgeSize>
+    	</Backdrop>
+    	<Layers>
+			<Layer level="OVERLAY">
+				<FontString inherits="GameFontNormal" text="LFG/LFM Toggle" setAllPoints="true" justifyV="TOP" justifyH="CENTER">
+					<Anchors>
+						<Anchor point="TOP">
+							<Offset x="-10" y="-20"/>
+						</Anchor>
+					</Anchors>
+				</FontString>
+				<FontString inherits="GameFontNormal" text="Choose Needed Roles" setAllPoints="true" justifyV="TOP" justifyH="CENTER">
+					<Anchors>
+						<Anchor point="TOP">
+							<Offset x="0" y="-50"/>
+						</Anchor>
+					</Anchors>
+				</FontString>
+				<FontString inherits="GamefontNormal" text="Tank" setAllPoints="true" justifyV="TOP" justifyH="LEFT">
+					<Anchors>
+						<Anchor point="TOP">
+							<Offset x="-42" y="-77"/>
+						</Anchor>
+					</Anchors>
+				</FontString>
+				<FontString inherits="GamefontNormal" text="Heals" setAllPoints="true" justifyV="TOP" justifyH="LEFT">
+					<Anchors>
+						<Anchor point="TOP">
+							<Offset x="-37" y="-102"/>
+						</Anchor>
+					</Anchors>
+				</FontString>
+				<FontString inherits="GamefontNormal" text="Damage" setAllPoints="true" justifyV="TOP" justifyH="LEFT">
+					<Anchors>
+						<Anchor point="TOP">
+							<Offset x="-30" y="-127"/>
+						</Anchor>
+					</Anchors>
+				</FontString>
+				<FontString inherits="GameFontNormal" text="Choose Party Type" setAllPoints="true" justifyV="TOP" justifyH="CENTER">
+					<Anchors>
+						<Anchor point="TOP">
+							<Offset x="0" y="-165"/>
+						</Anchor>
+					</Anchors>
+				</FontString>
+				<FontString inherits="GameFontNormal" text="Choose Location" setAllPoints="true" justifyV="TOP" justifyH="CENTER">
+					<Anchors>
+						<Anchor point="TOP">
+							<Offset x="0" y="-225"/>
+						</Anchor>
+					</Anchors>
+				</FontString>
+				<FontString inherits="GameFontNormal" text="Heroic" setAllPoints="true" justifyV="TOP" justifyH="RIGHT">
+					<Anchors>
+						<Anchor point="TOP">
+							<Offset x="-20" y="-310"/>
+						</Anchor>
+					</Anchors>
+				</FontString>
+				<FontString inherits="GameFontNormal" text="Choose Advertise Channels" setAllPoints="true" justifyV="BOTTOM" justifyH="RIGHT">
+					<Anchors>
+						<Anchor point="TOP">
+							<Offset x="0" y="-335"/>
+						</Anchor>
+					</Anchors>
+				</FontString>
+				<FontString inherits="GameFontNormal" text="Customize Message" setAllPoints="true" justifyV="TOP" justifyH="CENTER">
+					<Anchors>
+						<Anchor point="BOTTOM">
+							<Offset x="0" y="170"/>
+						</Anchor>
+					</Anchors>
+				</FontString>
+				<FontString inherits="GameFontNormal" text="Auto-Advertise" setAllPoints="true" justifyV="TOP" justifyH="CENTER">
+					<Anchors>
+						<Anchor point="BOTTOM">
+							<Offset x="-10" y="70"/>
+						</Anchor>
+					</Anchors>
+				</FontString>
+				<FontString inherits="GameFontNormal" text="Interval (seconds)" setAllPoints="true" justifyV="TOP" justifyH="CENTER">
+					<Anchors>
+						<Anchor point="BOTTOM">
+							<Offset x="-20" y="35"/>
+						</Anchor>
+					</Anchors>
+				</FontString>
+			</Layer>
+		</Layers>  
+		<Frames>
+			<Button name="WoWPBCloseButton" inherits="UIPanelCloseButton">
+				<Anchors>
+					<Anchor point="TOPRIGHT">
+						<Offset x="-5" y="-5"/>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnClick function="WoWPBCloseButton_OnClick"/>
+				</Scripts>
+			</Button>
+			<EditBox name="TankQuantityEditBox" inherits="InputBoxTemplate" autoFocus="false" letters="32" historyLines="1">
+				<Size x="20" y="20"/>
+				<Anchors>
+					<Anchor point="TOP">
+						<Offset>
+							<AbsDimension x="45" y="-75"/>
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnEnterPressed function="WoWPUGBuilderEditBox_OnEnterPressed"/>
+					<OnEscapePressed function="WoWPUGBuilderEditBox_OnEscapePressed"/>
+				</Scripts>
+			</EditBox>
+			<EditBox name="HealsQuantityEditBox" inherits="InputBoxTemplate" autoFocus="false" letters="32" historyLines="1">
+				<Size x="20" y="20"/>
+				<Anchors>
+					<Anchor point="TOP">
+						<Offset>
+							<AbsDimension x="45" y="-100"/>
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnEnterPressed function="WoWPUGBuilderEditBox_OnEnterPressed"/>
+					<OnEscapePressed function="WoWPUGBuilderEditBox_OnEscapePressed"/>
+				</Scripts>
+			</EditBox>
+			<CheckButton name="CheckButtonLFGLFMToggle" inherits="UICheckButtonTemplate" text="LFLFMToggle">
+            	<Size>
+                	<AbsDimension x="20" y="20"/>
+                </Size>
+                <Anchors> 
+                	<Anchor point="TOP">
+                    	<Offset>
+                        	<AbsDimension x="60" y="-20"/>
+                        </Offset>
+                    </Anchor>
+                </Anchors>      
+               	<Scripts>
+                	<OnLoad>
+						getglobal(this:GetName().."Text"):SetText("CheckButtonLFGLFMToggle")
+                    </OnLoad>
+					<OnClick function="CheckButtonLFGLFMToggle_OnClick"/>
+                </Scripts>
+            </CheckButton>
+			<EditBox name="DamageQuantityEditBox" inherits="InputBoxTemplate" autoFocus="false" letters="32" historyLines="1">
+				<Size x="20" y="20"/>
+				<Anchors>
+					<Anchor point="TOP">
+						<Offset>
+							<AbsDimension x="45" y="-125"/>
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnEnterPressed function="WoWPUGBuilderEditBox_OnEnterPressed"/>
+					<OnEscapePressed function="WoWPUGBuilderEditBox_OnEscapePressed"/>
+				</Scripts>
+			</EditBox>
+			<EditBox name="AutoAdvertiseIntervalEditBox" inherits="InputBoxTemplate" autoFocus="false" letters="32" historyLines="1">
+				<Size x="20" y="20"/>
+				<Anchors>
+					<Anchor point="BOTTOM">
+						<Offset>
+							<AbsDimension x="65" y="30"/>
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnEnterPressed function="WoWPUGBuilderEditBox_OnEnterPressed"/>
+					<OnEscapePressed function="WoWPUGBuilderEditBox_OnEscapePressed"/>
+				</Scripts>
+			</EditBox>
+			<Frame name="WPBFrameTypeDropDown" inherits="UIDropDownMenuTemplate" id="1">
+				<Anchors>
+					<Anchor point="TOP">
+						<Offset x="0" y="-185"/>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnLoad>
+						UIDropDownMenu_SetWidth(self, 175)
+						UIDropDownMenu_Initialize(self, WPBFrameTypeDropDown_Initialize);
+						UIDropDownMenu_JustifyText(self, "LEFT");
+						UIDropDownMenu_SetSelectedID(self, 1);
+					</OnLoad>
+				</Scripts>
+			</Frame>
+			<Frame name="WPBFrameLocationDropDown" inherits="UIDropDownMenuTemplate" id="1">
+				<Anchors>
+					<Anchor point="TOP">
+						<Offset x="0" y="-245"/>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnLoad>
+						UIDropDownMenu_SetWidth(self, 175)
+						UIDropDownMenu_Initialize(self, WPBFrameLocationDropDown_Initialize);
+						UIDropDownMenu_JustifyText(self, "LEFT");
+						UIDropDownMenu_SetSelectedID(self, 1);
+					</OnLoad>
+				</Scripts>
+			</Frame>
+			<Frame name="WPBFrameNameDropDown" inherits="UIDropDownMenuTemplate" id="1">
+				<Anchors>
+					<Anchor point="TOP">
+						<Offset x="0" y="-275"/>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnLoad>
+						UIDropDownMenu_SetWidth(self, 175)
+						UIDropDownMenu_Initialize(self, WPBFrameNameDropDown_Initialize);
+						UIDropDownMenu_JustifyText(self, "LEFT");
+						UIDropDownMenu_SetSelectedID(self, 1);
+					</OnLoad>
+				</Scripts>
+			</Frame>
+			<Frame name="WPBFrameChannelDropDown" inherits="UIDropDownMenuTemplate" id="1">
+				<Anchors>
+					<Anchor point="TOP">
+						<Offset x="0" y="-355"/>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnLoad>
+						UIDropDownMenu_SetWidth(self, 175)
+						UIDropDownMenu_Initialize(self, WPBFrameChannelDropDown_Initialize);
+						UIDropDownMenu_JustifyText(self, "LEFT");
+						UIDropDownMenu_SetSelectedID(self, 1);
+					</OnLoad>
+				</Scripts>
+			</Frame>
+			<EditBox name="ConstructedMessageEditBox" inherits="InputBoxTemplate" autoFocus="false" letters="256" historyLines="2">
+				<Size x="175" y="40"/>
+				<Anchors>
+					<Anchor point="BOTTOM">
+						<Offset>
+							<AbsDimension x="0" y="130"/>
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnEnterPressed function="WoWPUGBuilderConstructedMessageEditBox_OnEnterPressed"/>
+					<OnEscapePressed function="WoWPUGBuilderEditBox_OnEscapePressed"/>
+				</Scripts>
+			</EditBox>
+			<Button name="Advertise_Button" inherits="GameMenuButtonTemplate" text="Advertise Now">
+				<Anchors>
+					<Anchor point="BOTTOM">
+						<Offset x="0" y="100"/>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnClick>
+						AdvertiseButton_OnClick(self, button, down)
+					</OnClick>
+				</Scripts>
+			</Button>
+			<CheckButton name="CheckButtonAutoAdvertise" inherits="UICheckButtonTemplate" text="AutoAdvertise">
+            	<Size>
+                	<AbsDimension x="20" y="20"/>
+                </Size>
+                <Anchors> 
+                	<Anchor point="BOTTOM">
+                    	<Offset>
+                        	<AbsDimension x="60" y="65"/>
+                        </Offset>
+                    </Anchor>
+                </Anchors>      
+               	<Scripts>
+                	<OnLoad>
+						getglobal(this:GetName().."Text"):SetText("CheckButtonAutoAdvertise")
+                    </OnLoad>
+                </Scripts>
+            </CheckButton>
+			<CheckButton name="CheckButtonHeroic" inherits="UICheckButtonTemplate" text="Heroic">
+            	<Size>
+                	<AbsDimension x="20" y="20"/>
+                </Size>
+                <Anchors> 
+                	<Anchor point="TOP">
+                    	<Offset>
+                        	<AbsDimension x="30" y="-305"/>
+                        </Offset>
+                    </Anchor>
+                </Anchors>      
+               	<Scripts>
+                	<OnLoad>
+						getglobal(this:GetName().."Text"):SetText("CheckButtonHeroic")
+                    </OnLoad>
+                </Scripts>
+            </CheckButton>
+		</Frames>
+		<Scripts>
+			<OnLoad>
+				WoWPUGBuilder_OnLoad(self)
+				self.elapsedTime = 0
+			</OnLoad>
+			<OnUpdate>
+				WoWPUGBuilder_OnUpdate(self, elapsed)
+			</OnUpdate>
+			<OnDragStart>
+				self:StartMoving()
+			</OnDragStart>
+			<OnDragStop>
+				self:StopMovingOrSizing()
+			</OnDragStop>
+		</Scripts>
+	</Frame>
+</Ui>
+
+			

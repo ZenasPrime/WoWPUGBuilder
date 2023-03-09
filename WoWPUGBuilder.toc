@@ -1,0 +1,8 @@
+## Interface: 40000
+## Title: WoWPUGBuilder
+## Notes: This AddOn will auto advertise a custom built LFG message based on dungeon/raid instance and desired party composition.  It will also auto invite players into your party/raid if they /wisper invite to you while WoWPUGBuilder is active.
+## Author: Zenas Bellace
+## Version: 1.1.1
+
+WoWPUGBuilder.lua
+WoWPUGBuilder.xml
